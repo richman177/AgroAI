@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>AgroAI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="relative min-h-screen flex flex-col items-center text-white">
+
+<!-- Background -->
+<div class="fixed inset-0 -z-10 bg-cover bg-center"
+     style="background-image: url('/static/images/bg.webp');">
+  <div class="absolute inset-0 bg-black/60"></div>
+</div>
+
+<!-- Language Switch -->
+<div class="fixed top-6 right-8 z-50">
+
+    <div class="relative">
+
+        <button onclick="toggleLangMenu()"
+                class="flex items-center gap-2 bg-white/20 backdrop-blur-md
+                       px-4 py-2 rounded-xl border border-white/40 shadow-lg">
+
+            <img id="currentFlag"
+                 src="/static/images/kg.png"
+                 class="w-5 h-5 rounded-full object-cover">
+
+            <span id="currentLangText" class="text-white font-medium">
+                Кыргызча
+            </span>
+
+            <span class="text-white">▼</span>
+        </button>
+
+        <div id="langMenu"
+             class="hidden absolute right-0 mt-3 w-44 bg-white text-black
+                    rounded-xl shadow-2xl overflow-hidden">
+
+            <div onclick="setLanguage('kg')"
+                 class="flex items-center gap-3 px-4 py-3 hover:bg-gray-100 cursor-pointer">
+                <img src="/static/images/kg.png"
+                     class="w-5 h-5 rounded-full object-cover">
+                Кыргызча
+            </div>
+
+            <div onclick="setLanguage('ru')"
+                 class="flex items-center gap-3 px-4 py-3 hover:bg-gray-100 cursor-pointer">
+                <img src="/static/images/ru.png"
+                     class="w-5 h-5 rounded-full object-cover">
+                Русский
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+
+<!-- Header -->
+<div class="text-center pt-16">
+  <h1 class="text-5xl font-bold drop-shadow-lg">🌱 AgroAI</h1>
+  <p id="subtitle" class="mt-3 text-lg opacity-90"></p>
+</div>
+
+<!-- Main Card -->
+<div class="mt-10 w-full flex justify-center px-4">
+<div class="bg-white/20 backdrop-blur-xl shadow-2xl rounded-3xl p-10 w-full max-w-2xl border border-white/30">
+
+  <label id="uploadLabel" class="block font-medium mb-2"></label>
+  <input type="file" id="imageInput"
+         class="w-full bg-white/20 border border-white/40 p-3 rounded-xl"/>
+
+  <!-- Preview -->
+  <div class="mb-6 text-center mt-6">
+    <img id="preview"
+         class="hidden mx-auto rounded-xl shadow-md max-h-64"/>
+  </div>
+
+  <button onclick="predict()"
+          id="analyzeBtn"
+          class="bg-green-600 w-full py-3 rounded-xl text-lg font-semibold hover:bg-green-700 transition">
+  </button>
+
+  <div id="loading" class="hidden text-center mt-6">
+    ⏳ <span id="loadingText"></span>
+  </div>
+
+  <!-- Result -->
+  <div id="result" class="hidden mt-10">
+    <h2 id="disease" class="text-2xl font-bold"></h2>
+
+    <div class="mt-4">
+      <div class="w-full bg-white/30 rounded-full h-4">
+        <div id="confidenceBar"
+             class="h-4 rounded-full transition-all duration-700"
+             style="width:0%"></div>
+      </div>
+      <p id="confidenceText" class="mt-2"></p>
+      <p id="lowConfidenceWarning" class="mt-2 text-yellow-300 font-semibold hidden"></p>
+    </div>
+
+    <div class="mt-6 bg-green-500/20 p-5 rounded-xl border border-green-300/40">
+      <h3 id="treatmentTitle" class="font-semibold mb-2"></h3>
+      <p id="advice"></p>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<footer class="mt-16 opacity-70 text-sm">
+  Built with FastAPI & TensorFlow • AgroAI 2026
+</footer>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>
